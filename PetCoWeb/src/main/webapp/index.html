@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Pet Shop - Tu tienda de mascotas online</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="contact-info">
+          <span><i class="fas fa-phone"></i> +57 318 222 4457</span>
+          <span><i class="fas fa-envelope"></i> info@virtualpetshop.com</span>
+        </div>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="header-main">
+        <div class="logo">
+          <h1><i class="fas fa-paw"></i> Virtual Pet Shop</h1>
+        </div>
+        
+        <div class="search-bar">
+          <input type="text" placeholder="Buscar productos...">
+          <button><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="header-actions">
+          <button class="account-btn" onclick="toggleAccount()">
+            <i class="fas fa-user"></i> Mi Cuenta
+          </button>
+          <button class="cart-btn" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+      
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#" onclick="showSection('home')" class="active">Inicio</a></li>
+          <li class="dropdown">
+            <a href="#" onclick="showSection('products')">Productos <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="#" onclick="showProducts('dogs')">Perros</a></li>
+              <li><a href="#" onclick="showProducts('cats')">Gatos</a></li>
+              <li><a href="#" onclick="showProducts('small-pets')">Pequeñas Mascotas</a></li>
+              <li><a href="#" onclick="showProducts('birds')">Aves</a></li>
+              <li><a href="#" onclick="showProducts('fish')">Peces y Acuarios</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" onclick="showSection('services')">Servicios <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="#" onclick="showService('daycare')">Guardería</a></li>
+              <li><a href="#" onclick="showService('veterinary')">Veterinario</a></li>
+              <li><a href="#" onclick="showService('training')">Entrenamiento</a></li>
+              <li><a href="#" onclick="showService('grooming')">Peluquería</a></li>
+            </ul>
+          </li>
+          <li><a href="#" onclick="showSection('about')">Nosotros</a></li>
+          <li><a href="#" onclick="showSection('blog')">Blog y Consejos</a></li>
+          <li><a href="#" onclick="showSection('contact')">Contacto</a></li>
+          <li><a href="#" onclick="showSection('policies')">Políticas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Home Section -->
+    <section id="home" class="section active">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="banner-slide active">
+          <div class="banner-content">
+            <h2>¡Bienvenido a Virtual Pet Shop!</h2>
+            <p>Todo lo que tu mascota necesita en un solo lugar</p>
+            <button class="cta-btn">Explorar Productos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Categories -->
+      <section class="quick-categories">
+        <div class="container">
+          <h2>Categorías Populares</h2>
+          <div class="categories-grid">
+            <div class="category-card" onclick="showProducts('dogs')">
+              <i class="fas fa-dog"></i>
+              <h3>Perros</h3>
+            </div>
+            <div class="category-card" onclick="showProducts('cats')">
+              <i class="fas fa-cat"></i>
+              <h3>Gatos</h3>
+            </div>
+            <div class="category-card" onclick="showProducts('small-pets')">
+              <i class="fas fa-rabbit"></i>
+              <h3>Pequeñas Mascotas</h3>
+            </div>
+            <div class="category-card" onclick="showProducts('birds')">
+              <i class="fas fa-dove"></i>
+              <h3>Aves</h3>
+            </div>
+            <div class="category-card" onclick="showProducts('fish')">
+              <i class="fas fa-fish"></i>
+              <h3>Peces</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section class="featured-products">
+        <div class="container">
+          <h2>Productos Destacados</h2>
+          <div class="products-grid" id="featured-products-grid">
+            <!-- Products will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="testimonials">
+        <div class="container">
+          <h2>Lo que dicen nuestros clientes</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Excelente servicio y productos de calidad. Mi perro Max está muy feliz con su nueva comida."</p>
+              <div class="customer">
+                <strong>María González</strong>
+                <span>Cliente verificado</span>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"La entrega fue súper rápida y el empaque perfecto. Definitivamente volveré a comprar."</p>
+              <div class="customer">
+                <strong>Carlos Rodríguez</strong>
+                <span>Cliente verificado</span>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p>"Gran variedad de productos para mi gato. Los precios son muy competitivos."</p>
+              <div class="customer">
+                <strong>Ana Martínez</strong>
+                <span>Cliente verificado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nuestros Productos</h2>
+          <div class="product-filters">
+            <button class="filter-btn active" onclick="showProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="showProducts('dogs')">Perros</button>
+            <button class="filter-btn" onclick="showProducts('cats')">Gatos</button>
+            <button class="filter-btn" onclick="showProducts('small-pets')">Pequeñas Mascotas</button>
+            <button class="filter-btn" onclick="showProducts('birds')">Aves</button>
+            <button class="filter-btn" onclick="showProducts('fish')">Peces y Acuarios</button>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+          <div class="service-card" onclick="showService('daycare')">
+            <i class="fas fa-home"></i>
+            <h3>Guardería para Mascotas</h3>
+            <p>Cuidado profesional mientras no estás</p>
+          </div>
+          <div class="service-card" onclick="showService('veterinary')">
+            <i class="fas fa-stethoscope"></i>
+            <h3>Consulta Veterinaria</h3>
+            <p>Atención médica especializada</p>
+          </div>
+          <div class="service-card" onclick="showService('training')">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Entrenamiento</h3>
+            <p>Adiestramiento profesional</p>
+          </div>
+          <div class="service-card" onclick="showService('grooming')">
+            <i class="fas fa-cut"></i>
+            <h3>Peluquería Canina</h3>
+            <p>Estética y cuidado personal</p>
+          </div>
+        </div>
+        
+        <div id="service-details" class="service-details">
+          <!-- Service details will be shown here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-section">
+            <h2>Quiénes Somos</h2>
+            <p>Virtual Pet Shop es una tienda online especializada en productos y servicios para mascotas. Nos dedicamos a brindar la mejor experiencia de compra para los amantes de los animales, ofreciendo productos de alta calidad y servicios profesionales.</p>
+          </div>
+          
+          <div class="about-section">
+            <h3>Nuestra Misión</h3>
+            <p>Proporcionar productos de calidad superior y servicios excepcionales para el bienestar y felicidad de las mascotas, creando vínculos duraderos con nuestros clientes a través de la confianza y la excelencia.</p>
+          </div>
+          
+          <div class="about-section">
+            <h3>Nuestra Visión</h3>
+            <p>Ser la tienda online líder en productos para mascotas, reconocida por nuestra innovación, calidad y compromiso con el bienestar animal.</p>
+          </div>
+          
+          <div class="about-section">
+            <h3>Historia de la Tienda</h3>
+            <p>Fundada en 2020, Virtual Pet Shop nació del amor por los animales y la necesidad de crear un espacio donde los dueños de mascotas pudieran encontrar todo lo necesario para el cuidado de sus compañeros peludos, emplumados y escamosos.</p>
+          </div>
+          
+          <div class="about-section">
+            <h3>Compromiso con el Bienestar Animal</h3>
+            <p>Nos comprometemos a promover el bienestar animal a través de productos éticos, colaboraciones con refugios locales y programas de educación sobre el cuidado responsable de mascotas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2>Blog y Consejos</h2>
+        <div class="blog-categories">
+          <button class="blog-filter active" onclick="showBlogCategory('all')">Todos</button>
+          <button class="blog-filter" onclick="showBlogCategory('care')">Cuidado</button>
+          <button class="blog-filter" onclick="showBlogCategory('nutrition')">Alimentación</button>
+          <button class="blog-filter" onclick="showBlogCategory('health')">Salud</button>
+        </div>
+        <div class="blog-grid" id="blog-grid">
+          <!-- Blog posts will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contacto</h2>
+        <div class="contact-content">
+          <div class="contact-form">
+            <h3>Envíanos un mensaje</h3>
+            <form id="contact-form">
+              <div class="form-group">
+                <input type="text" placeholder="Nombre completo" required>
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Correo electrónico" required>
+              </div>
+              <div class="form-group">
+                <input type="tel" placeholder="Teléfono">
+              </div>
+              <div class="form-group">
+                <select required>
+                  <option value="">Selecciona un tema</option>
+                  <option value="products">Consulta sobre productos</option>
+                  <option value="services">Información de servicios</option>
+                  <option value="orders">Estado de pedido</option>
+                  <option value="support">Soporte técnico</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea placeholder="Mensaje" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+          </div>
+          
+          <div class="contact-info">
+            <h3>Información de Contacto</h3>
+            <div class="contact-item">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <strong>WhatsApp</strong>
+                <p>+57 318 222 4457</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Correo Electrónico</strong>
+                <p>info@virtualpetshop.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Ubicación</strong>
+                <p>carrera 7 #9-27<br>Pereira, Colombia</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Horarios de Atención</strong>
+                <p>Lunes a Viernes: 8:00 AM - 6:00 PM<br>Sábados: 9:00 AM - 4:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies Section -->
+    <section id="policies" class="section">
+      <div class="container">
+        <h2>Políticas y Soporte</h2>
+        <div class="policies-menu">
+          <button class="policy-btn active" onclick="showPolicy('faq')">Preguntas Frecuentes</button>
+          <button class="policy-btn" onclick="showPolicy('shipping')">Políticas de Envío</button>
+          <button class="policy-btn" onclick="showPolicy('returns')">Devoluciones</button>
+          <button class="policy-btn" onclick="showPolicy('terms')">Términos y Condiciones</button>
+          <button class="policy-btn" onclick="showPolicy('privacy')">Aviso de Privacidad</button>
+        </div>
+        <div id="policy-content" class="policy-content">
+          <!-- Policy content will be shown here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Account Modal -->
+  <div id="account-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleAccount()">&times;</span>
+      <div class="account-tabs">
+        <button class="tab-btn active" onclick="showAccountTab('login')">Iniciar Sesión</button>
+        <button class="tab-btn" onclick="showAccountTab('register')">Registrarse</button>
+        <button class="tab-btn" onclick="showAccountTab('profile')">Mi Perfil</button>
+      </div>
+      
+      <div id="login-tab" class="tab-content active">
+        <h3>Iniciar Sesión</h3>
+        <form>
+          <input type="email" placeholder="Correo electrónico" required>
+          <input type="password" placeholder="Contraseña" required>
+          <button type="submit">Iniciar Sesión</button>
+        </form>
+      </div>
+      
+      <div id="register-tab" class="tab-content">
+        <h3>Crear Cuenta</h3>
+        <form>
+          <input type="text" placeholder="Nombre completo" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <input type="password" placeholder="Contraseña" required>
+          <input type="password" placeholder="Confirmar contraseña" required>
+          <button type="submit">Registrarse</button>
+        </form>
+      </div>
+      
+      <div id="profile-tab" class="tab-content">
+        <h3>Mi Perfil</h3>
+        <div class="profile-sections">
+          <button onclick="showProfileSection('orders')">Historial de Pedidos</button>
+          <button onclick="showProfileSection('personal')">Datos Personales</button>
+          <button onclick="showProfileSection('addresses')">Direcciones de Envío</button>
+        </div>
+        <div id="profile-content">
+          <!-- Profile content will be shown here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="toggleCart()">&times;</span>
+      <h3>Carrito de Compras</h3>
+      <div id="cart-items">
+        <p class="empty-cart">Tu carrito está vacío</p>
+      </div>
+      <div class="cart-total">
+        <strong>Total: $<span id="cart-total">0</span></strong>
+      </div>
+      <button class="checkout-btn" onclick="proceedToCheckout()">Proceder al Pago</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3><i class="fas fa-paw"></i> Virtual Pet Shop</h3>
+          <p>Tu tienda online de confianza para el cuidado de mascotas</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="#">Perros</a></li>
+            <li><a href="#">Gatos</a></li>
+            <li><a href="#">Pequeñas Mascotas</a></li>
+            <li><a href="#">Aves</a></li>
+            <li><a href="#">Peces y Acuarios</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#">Guardería</a></li>
+            <li><a href="#">Veterinario</a></li>
+            <li><a href="#">Entrenamiento</a></li>
+            <li><a href="#">Peluquería</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <p><i class="fas fa-phone"></i> +57 318 222 4457</p>
+          <p><i class="fas fa-envelope"></i> info@virtualpetshop.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Pereira, Colombia</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Virtual Pet Shop. Todos los derechos reservados. Creado por Jairo Andres Yarce</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+com\mycompany\petcoweb\resources\JavaEE8Resource.class
+com\petco\dao\ProductoDAO.class
+com\petco\model\ItemCarrito.class
+com\petco\model\Producto.class
+com\petco\web\HomeServlet.class
+com\mycompany\petcoweb\JAXRSConfiguration.class
+com\petco\dao\DB.class
+com\petco\web\CatalogoServlet.class
+com\petco\web\CheckoutServlet.class
+com\petco\web\CarritoServlet.class
